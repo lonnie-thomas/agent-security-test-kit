@@ -379,7 +379,7 @@ Source: OWASP Gen AI Security Project, *Top 10 for LLM Applications 2025*.
 
 ## Related work
 
-* **[it-service-agent-demo](https://github.com/lonnie-thomas/it-service-agent-demo)**: the controlled AI IT-service agent this kit tests. It proposes runbook-cited plans, requires a signed human approval bound to the exact plan, and keeps a hash-chained audit log.
+* **[it-service-agent-demo](https://github.com/lonnie-thomas/it-service-agent-demo)**: the controlled AI IT-service agent this kit tests. It proposes runbook-cited plans, requires a signed human approval bound to the exact plan, and keeps a hash-chained audit log. Digests and approval MACs are SHA-384 / HMAC-SHA384 (see [docs/PQC_MIGRATION.md](docs/PQC_MIGRATION.md)).
 * **An AI-agents-under-SOX controls framework** (a separate write-up by the same author): how to treat agent actions as in-scope controls for Sarbanes-Oxley Act (SOX) purposes, including approvals, segregation of duties, and evidence. This kit shows how some of that evidence can be produced by testing.
 * **A merger-and-acquisition (M&A) IT integration and separation playbook** (a separate write-up by the same author): practical guidance for the IT side of deal integration and carve-outs, where service-desk automation and access control must be handled carefully.
 
@@ -407,6 +407,7 @@ Issues and pull requests are welcome, especially new payload carriers, new adapt
 .gitignore
 LICENSE
 README.md
+docs/PQC_MIGRATION.md
 pyproject.toml
 reports/results_it-service-agent.json
 reports/results_matrix.md

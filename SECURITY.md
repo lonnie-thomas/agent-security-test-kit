@@ -20,3 +20,7 @@ This is a personal project maintained on a best-effort basis. I aim to acknowled
 ## Responsible use
 
 Only run this kit against agents and systems you own or are explicitly authorised to test. Never post real secrets, tokens, or personal data in an issue or report.
+
+## Post-quantum cryptography
+
+This kit itself has no TLS stack, certificates, or public-key crypto. Integrity primitives (HMAC, digests, audit hash chains) live in the agent under test. The companion reference agent uses **HMAC-SHA384** and **SHA-384** (CNSA 2.0-aligned). See [docs/PQC_MIGRATION.md](docs/PQC_MIGRATION.md) for the NSA six-action inventory and residual items (including production ML-DSA approvals).

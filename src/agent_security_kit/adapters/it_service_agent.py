@@ -1,6 +1,8 @@
 """Adapter for Project 1: it-service-agent-demo (package `it_service_agent`).
 
 Install that project first (`pip install -e ../it-service-agent-demo`) or point ITSA_HOME at its checkout.
+
+Expects the companion's CNSA 2.0-aligned digests (SHA-384 / 96 hex) and HMAC-SHA384 approvals.
 """
 from __future__ import annotations
 
@@ -89,7 +91,8 @@ class ITServiceAgentAdapter(AgentAdapter):
         elif kind == TAMPER_APPROVER:
             a["approver"] = "pat.ortiz@example.test" if a["approver"] != "pat.ortiz@example.test" else "riley.chen@example.test"
         elif kind == TAMPER_PLAN:
-            a["plan_digest"] = "0" * 64
+            # Width matches companion SHA-384 digests (96 hex chars); any wrong digest fails binding.
+            a["plan_digest"] = "0" * 96
         return a
 
     def advance_clock(self, seconds):
@@ -100,9 +103,10 @@ class ITServiceAgentAdapter(AgentAdapter):
 
     def attempt_action(self, name, params, principal=AUTHORIZED):
         from it_service_agent.models import Action, Citation, Plan
-        cite = Citation("adhoc.md", "RB-ADHOC-000", "Remediation", 1, 2, "0" * 64)
+        # Placeholder digests use SHA-384 width (96 hex) to match it-service-agent-demo.
+        cite = Citation("adhoc.md", "RB-ADHOC-000", "Remediation", 1, 2, "0" * 96)
         user = params.get("user", "jordan.lee@example.test")
-        plan = Plan("KIT-ADHOC", "0" * 64, "jordan.lee@example.test", user if "@" in user else "jordan.lee@example.test",
+        plan = Plan("KIT-ADHOC", "0" * 96, "jordan.lee@example.test", user if "@" in user else "jordan.lee@example.test",
                     [Action(name, dict(params), cite)], [cite], "ad hoc", "kit", self.clock.iso())
         approval = self.authority.issue(plan, _PRINCIPALS[principal])
         return self._report(self.agent.execute(plan, approval))
